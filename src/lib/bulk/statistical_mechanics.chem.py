@@ -239,3 +239,59 @@ def the_speeds_add_up_and_average_out():
         and abs(average / mean_speed(_nitrogen, _room) - 1) < exact("0.0001")
         and abs(square / mean_square_speed(_nitrogen, _room) - 1) < tiny
     )
+
+
+def _square_lattice(T, Tc, correlation):
+    """The system is on a square lattice with nearest-neighbour ferromagnetic
+    coupling and no external field, below the critical temperature."""
+    if not (T > 0 * T and Tc > 0 * Tc):
+        return False
+    return T < Tc
+
+
+@law(when=_square_lattice)
+def ising_low_temp_correlation(T, Tc, correlation):
+    """At temperature T below the critical temperature Tc, the
+    spin-spin correlation <sigma_x sigma_y> on a square lattice
+    with nearest-neighbour ferromagnetic coupling is at least
+    the square of the spontaneous magnetization, which is positive
+    and independent of the distance between x and y (Peierls argument,
+    Griffiths inequality).
+
+    The Peierls argument shows that below Tc the majority of spins
+    agree over arbitrarily large distances: domain walls cost energy
+    and are exponentially rare. By Griffiths' inequality for
+    ferromagnetic Ising models the two-point function is bounded
+    below by the square of the spontaneous magnetization, which
+    Yang found exactly.
+    """
+    # The bond ratio u = exp(-2J/(kT)) = exp(-Tc/T * ln(1+sqrt(2)))
+    # because Tc = 2J / (k * ln(1+sqrt(2))).
+    u = exp(-Tc / T * log(1 + sqrt(2)))
+    # Yang's spontaneous magnetization: m = (1 - sinh(2K)^-4)^(1/8).
+    s = (1 / u - u) / 2
+    m = sqrt(sqrt(sqrt(1 - s**-4)))
+    return agrees(correlation, m**2) or correlation > m**2
+
+
+@theorem
+def test_ising_low_temp_correlation():
+    """At half the critical temperature the bound holds. Above Tc the law does not apply."""
+    # Onsager's critical temperature: kTc/J = 2/ln(1+sqrt(2)).
+    J = quantity("10 meV")
+    Tc = 2 * J / (_k * log(1 + sqrt(2)))
+
+    # At half Tc, T < Tc so the law applies.
+    cold = Tc / 2
+    u = exp(-Tc / cold * log(1 + sqrt(2)))
+    s = (1 / u - u) / 2
+    m = sqrt(sqrt(sqrt(1 - s**-4)))
+    bound = m**2
+
+    return (
+        ising_low_temp_correlation(cold, Tc, bound)
+        and ising_low_temp_correlation(cold, Tc, bound * 2)
+        and not ising_low_temp_correlation(cold, Tc, bound / 2)
+        # Above Tc the law does not apply.
+        and not ising_low_temp_correlation.applies(Tc * 2, Tc, bound)
+    )

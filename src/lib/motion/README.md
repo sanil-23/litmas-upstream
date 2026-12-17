@@ -17,6 +17,7 @@ Classical motion for things much slower than light, plus relativistic energy and
 | [`rubbing`](rubbing.totum.py) | Dry friction, and swings with drag: when a block slides, the three kinds of damping and Q, the steady swing under a push, resonance, its lag and its width. Two measured pairs of metals. |
 | [`relativity`](relativity.totum.py) | Energy and momentum at any speed, without gravity: how they fit together, and where Newton falls short. |
 | [`shoaling_waves`](shoaling_waves.totum.py) | A long wave that climbs a slow slope or enters a narrowing channel grows as depth^(-1/4) and width^(-1/2) (Green's law), held against the stepped shallow water equations. It fails at a sudden step, where part of the wave is sent back. |
+| [`three_body_drift`](three_body_drift.totum.py) | Two motions of three bodies under gravity, kept at least delta apart, drift apart so that their squared distance g grows at most like e^(2 w t), for a short time. Shown also for any pulls with a Lipschitz bound. The separation is assumed, and the bound grows with e^(w T). |
 | [`turning_bodies`](turning_bodies.totum.py) | A body's moment of inertia is its pieces added up, and it fixes torque, rolling, the precession of a fast top, the fictitious forces of a turning frame, and the turn of the Earth's flattening, axis, and Foucault pendulums. |
 | [`waves`](waves.totum.py) | Waves go at a speed the medium fixes: strings, sound in gases and liquids, the Doppler shift and Mach cone, and water waves in shallow and deep limits. |
 

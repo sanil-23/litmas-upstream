@@ -277,6 +277,7 @@ Pass counts, indices and integer charges as numbers, for example `0` or `1`.
 | `waves` | a string, a gas, or water that carries a wave | wave speed on a string; overtones; beats; sound speed in gas and liquid; Doppler shift; Mach cone; water waves by depth | Doppler: source slower than sound; Mach cone: faster; shallow water: depth under a twentieth of the wavelength; deep: over half; both only for waves of 25 cm or more, as shorter ones belong to surface tension | `oscillations` | defined |
 | `shoaling_waves` | a long wave over a bed and a channel that change in a line | Green's law; the height past a step | long, small waves and a slow change | `waves` | defined |
 | `chaos` | logistic map, doubling cycles, double pendulum, nearby paths | Feigenbaum scaling, exponent log 2 at r = 4, exponential growth of gaps | last gap below 0.005; r = 4 on a cycle; starts of 2^-30 of the limit or less; gaps below 0.01; a double pendulum step of at most 1/20 | `oscillations` | defined |
+| `three_body_drift` | two motions of three bodies in space under Newton's gravity, each with a mass, a place, and a velocity | none of its own: two runs drift apart so that g, the squared distance in places and speeds, is at most e^(2 w t) times its start (the distance itself, at most e^(w t)), for any pulls with a Lipschitz bound, and for gravity | every pair at least delta apart in both motions from 0 to T, which is assumed and not proved; the error grows by e^(w T), so short times only; plain numbers | - | defined |
 
 ## Astronomy
 
